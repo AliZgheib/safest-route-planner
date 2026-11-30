@@ -1,26 +1,40 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Public_Sans } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const text = Public_Sans({
+  variable: "--font-text",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Safest Route Planning",
+  title: {
+    default: "Safest Route Planning",
+    template: "%s | Safest Route Planning",
+  },
   description: "COMP 8700 Team T02: search algorithms on a street map with risk scores",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body suppressHydrationWarning>{children}</body>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
+      {/* Browser extensions inject attributes into <body> before React loads. */}
+      <body suppressHydrationWarning>
+        <Header />
+        {children}
+        <footer className="site-footer">
+          <div className="container">
+            COMP 8700 Introduction to Artificial Intelligence, Fall 2026, University of Windsor.
+            Team T02.
+          </div>
+        </footer>
+      </body>
     </html>
   );
 }
