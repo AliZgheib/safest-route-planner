@@ -1,31 +1,25 @@
-"use client";
+import Visualizer from "@/components/Visualizer";
 
-import { useEffect, useState } from "react";
-import { getHealth } from "@/lib/api";
-
-// Starter page. It only checks that the front end can reach the back end.
-// Replace it with the route map and traversal view when that work starts.
 export default function Home() {
-  const [status, setStatus] = useState<string | null | undefined>(undefined);
-
-  useEffect(() => {
-    getHealth().then(setStatus);
-  }, []);
-
-  const label =
-    status === undefined
-      ? "checking..."
-      : status
-        ? `running (${status})`
-        : "not reachable, start it first";
-
   return (
-    <main style={{ padding: "2rem", maxWidth: 720 }}>
-      <h1>Safest Route Planning</h1>
-      <p>COMP 8700, Team T02. Search algorithms on a street map with risk scores.</p>
-      <p>
-        Back end: <strong>{label}</strong>
-      </p>
+    <main>
+      <section className="hero">
+        <div className="container">
+          <p className="eyebrow">COMP 8700 &middot; Team T02</p>
+          <h1>The shortest route is not always the safest.</h1>
+          <p className="hero-lead">
+            Watch a search algorithm explore a street map where every street has a length and a risk
+            score. Pick a goal, run it, and see which route it chooses.
+          </p>
+          <span className="badge">Mock data</span>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <Visualizer />
+        </div>
+      </section>
     </main>
   );
 }
