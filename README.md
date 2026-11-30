@@ -77,15 +77,30 @@ Open http://localhost:3000. The page shows whether it can reach the back end. Yo
 | Method | Path | What it does |
 |---|---|---|
 | GET | `/api/health` | Says whether the back end is running |
+| GET | `/api/graph` | The street map: intersections and streets with a length and a risk |
+| GET | `/api/route?algorithm=dijkstra&objective=safest` | What an algorithm visited, the route it found and the metrics |
+
+`algorithm` is `dijkstra` for now (A* is added later). `objective` is `shortest` or `safest`.
 
 Open http://localhost:8000/docs for the live list.
+
+## Mock data
+
+The map and the routes are **mock data** so the whole project works end to end before the real parts exist. The page shows a "Mock data" badge, and the responses carry `"mock": true`.
+
+- The mock map is in `backend/app/graph/mock_graph.py`.
+- The mock algorithm results are in `backend/app/algorithms/mock_runs.py`. Nothing there is computed by a real search, and there is no real run time.
+
+When the real map and algorithms are written, keep the response shapes in `backend/app/api/routes.py` and the front end keeps working.
 
 ## Where to add your work
 
 - Algorithms: `backend/app/algorithms/`, one file per algorithm.
 - Street map and risk scores: `backend/app/graph/`.
 - Endpoints: `backend/app/api/`.
-- Pages and components: `frontend/app/`.
+- Pages: `frontend/app/` (`page.tsx` is the home page with the map, `about/`, `team/`).
+- Team members and their photos: `frontend/lib/team.ts` and `frontend/public/team/`. Add a square photo there and set `photo` for the person.
+- Components, including the map and the interactive view: `frontend/components/`.
 - Calls from the front end to the back end: `frontend/lib/api.ts`.
 
 More detail for the back end is in `backend/README.md`.
