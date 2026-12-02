@@ -99,7 +99,7 @@ When the real map and algorithms are written, keep the response shapes in `backe
 - Street map and risk scores: `backend/app/graph/`.
 - Endpoints: `backend/app/api/`.
 - Pages: `frontend/app/` (`page.tsx` is the home page with the map, `about/`, `team/`).
-- Team members and their photos: `frontend/lib/team.ts` and `frontend/public/team/`. Add a square photo there and set `photo` for the person.
+- Team members: `frontend/lib/team.ts`. The team page shows each person's initials, like the presentation.
 - Components, including the map and the interactive view: `frontend/components/`.
 - Calls from the front end to the back end: `frontend/lib/api.ts`.
 
