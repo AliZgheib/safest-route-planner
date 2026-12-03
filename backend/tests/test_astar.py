@@ -1,7 +1,8 @@
 import math
 import unittest
 
-from app.algorithms.astar import RISK_WEIGHT, a_star
+from app.algorithms.astar import a_star
+from app.algorithms.search import RISK_WEIGHT
 
 
 class AStarTests(unittest.TestCase):

@@ -14,7 +14,7 @@ export type Graph = {
 
 export type Algorithm = "dijkstra" | "astar";
 export const ALGORITHMS: { id: Algorithm; label: string }[] = [
-  { id: "dijkstra", label: "Dijkstra (mock)" },
+  { id: "dijkstra", label: "Dijkstra (uniform-cost)" },
   { id: "astar", label: "A*" },
 ];
 

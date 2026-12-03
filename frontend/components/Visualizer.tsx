@@ -12,7 +12,7 @@ import {
   type RouteRun,
 } from "@/lib/api";
 
-// The map and the routes come from the back end (mock data for now).
+// The street graph is mock data; both algorithms compute routes on it.
 export default function Visualizer() {
   const [graph, setGraph] = useState<Graph | null>(null);
   const [failed, setFailed] = useState(false);

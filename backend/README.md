@@ -34,14 +34,14 @@ Create a file in `app/api/` with a `router = APIRouter()`, then add it in `app/m
 
 Create a file in `app/algorithms/`. Put the search in one function and keep the file readable on its own.
 
-### A* route cost
+### Route costs and search
 
-`app/algorithms/astar.py` uses straight-line distance as its admissible heuristic. The shortest
-objective uses street length as the edge cost. The initial safest-objective setting uses
-`length * (1 + λ * risk)` with `λ = 1.0`; street risk must be normalized to `[0, 1]`.
-Average route risk is reported as a metric and is not the quantity being minimized. The
-`/api/route?algorithm=astar` endpoint computes A* results on the mock graph. Dijkstra remains
-canned mock output until its implementation is added.
+Both algorithms use `length` as the shortest-objective edge cost and
+`length * (1 + λ * risk)` as the safest-objective edge cost, with `λ = 1.0` and street
+risk normalized to `[0, 1]`.
+Average route risk is reported as a metric and is not the quantity being minimized. Dijkstra
+uses accumulated cost as its priority; A* adds straight-line distance as an admissible
+heuristic. Both algorithms compute results on the mock graph.
 
 ## Try your change
 
@@ -55,7 +55,7 @@ From the `backend` folder, the server reloads by itself when you save a file:
 
 Open http://localhost:8000/docs to try the endpoints in the browser.
 
-Run the A* unit tests from the `backend` folder with:
+Run the backend unit tests from the `backend` folder with:
 
 ```
 python -m unittest discover -s tests

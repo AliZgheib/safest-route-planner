@@ -5,7 +5,7 @@ from typing import Literal
 from fastapi import APIRouter
 
 from app.algorithms.astar import a_star
-from app.algorithms.mock_runs import mock_run
+from app.algorithms.dijkstra import dijkstra
 from app.graph.mock_graph import GOAL, START, graph_payload
 
 router = APIRouter()
@@ -23,10 +23,11 @@ def get_route(
     objective: Literal["shortest", "safest"] = "safest",
 ) -> dict:
     """Run one algorithm and return what it visited, the route it found and the metrics."""
-    if algorithm == "dijkstra":
-        return mock_run(algorithm, objective)
-
-    result = a_star(START, GOAL, objective)
+    result = (
+        dijkstra(START, GOAL, objective)
+        if algorithm == "dijkstra"
+        else a_star(START, GOAL, objective)
+    )
     return {
         "mock": False,
         "algorithm": algorithm,
