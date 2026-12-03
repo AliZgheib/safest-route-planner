@@ -39,7 +39,9 @@ Create a file in `app/algorithms/`. Put the search in one function and keep the 
 `app/algorithms/astar.py` uses straight-line distance as its admissible heuristic. The shortest
 objective uses street length as the edge cost. The initial safest-objective setting uses
 `length * (1 + λ * risk)` with `λ = 1.0`; street risk must be normalized to `[0, 1]`.
-Average route risk is reported as a metric and is not the quantity being minimized.
+Average route risk is reported as a metric and is not the quantity being minimized. The
+`/api/route?algorithm=astar` endpoint computes A* results on the mock graph. Dijkstra remains
+canned mock output until its implementation is added.
 
 ## Try your change
 

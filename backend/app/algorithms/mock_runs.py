@@ -1,9 +1,8 @@
-"""MOCK algorithm results. Nothing here is computed by a real search.
+"""MOCK Dijkstra results. Nothing here is computed by a real search.
 
 Each entry is a canned answer: the order the algorithm "visited" intersections, and the route
 it "found". The route length and risk are measured on the mock map, so they are consistent
-with it. Replace this file with the real Dijkstra when it is written. To add another
-algorithm later (for example A*), add its entries here and its name in `api/routes.py`.
+with it. Replace this file when Dijkstra is implemented.
 """
 
 from app.graph.mock_graph import GOAL, START, street_length, street_risk
