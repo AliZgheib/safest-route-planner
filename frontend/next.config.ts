@@ -1,9 +1,19 @@
 import type { NextConfig } from "next";
 
-const backendUrl = (process.env.BACKEND_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
+const configuredBackendUrl = process.env.BACKEND_URL;
+const backendUrl = (configuredBackendUrl ?? (process.env.NODE_ENV === "development"
+  ? "http://127.0.0.1:8000"
+  : "")).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   async rewrites() {
+    if (!backendUrl) {
+      if (!process.env.NEXT_PUBLIC_API_URL) {
+        console.warn("BACKEND_URL is not set; API proxy rewrites are disabled.");
+      }
+      return [];
+    }
+
     return [
       {
         source: "/api/:path*",
