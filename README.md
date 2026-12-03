@@ -70,7 +70,7 @@ npm ci                          # first time only (installs the exact locked ver
 npm run dev
 ```
 
-Open http://localhost:3000. The page shows whether it can reach the back end. You can also open http://localhost:8000/api/health, which should return `{"status":"ok"}`.
+Open http://localhost:3000. The front end proxies `/api/*` requests to the back end, so this also works when opening the front end through a forwarded development URL. By default, the proxy targets `http://127.0.0.1:8000`; set `BACKEND_URL` before starting Next.js if the backend is listening elsewhere. You can check the backend directly at http://localhost:8000/api/health, which should return `{"status":"ok"}` (the API root `/` is not a page and returns 404).
 
 ## API
 
